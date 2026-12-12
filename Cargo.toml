@@ -1,0 +1,17 @@
+[package]
+name = "cond"
+description = "Condominio multigestione"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[package.metadata.msys]
+livello = "05"
+codice = "COND"
+
+[lints]
+workspace = true
+
+[dependencies]
+base_err = { path = "../02_BASE/base_err" }
