@@ -1,8 +1,4 @@
 # >>> REPOSITORY FIGLIE E FILE DI SERVIZIO (generato da BAT\GIT_REPOSITORY.ps1 dal catalogo: non modificare a mano) >>>
-/05_ANAG/
-/05_BILA/
-/05_MILL/
-/05_DF01/
 MDB/
 *.mdb
 *.accdb
