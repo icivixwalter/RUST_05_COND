@@ -1,9 +1,19 @@
-# TODO - COND
+# TODO - COND (livello 05, condominio)
 
-Aggiornato: 2026-12-12
+Aggiornato: 2026-12-17 (database Access riordinati nei micro, MASTER con la regola dei nomi; vedi `DONE_05_COND.md`). Scopo e struttura del livello: `README_COND.MD`.
 
 ## ATTIVE
-- Nessuna.
+Al massimo 3.
+- **Prova a video del MASTER** (`05_MAST\MDB\05_MAST_GESTIONE.accdb`, si apre il menu `P05_MAST_TB00_Frm_01_MENU`): ogni maschera e ogni stampa del menu, scheda proprietario, riparto preventivo e consuntivo (pulsante "Calcola riparto"), chiusura e riapertura di un esercizio. Il collaudo automatico è OK, ma le maschere a video non sono state aperte. **Il front-end vecchio** è in `05_MAST\MDB\05_MAST_GESTIONE_BAK_20261217_174151.accdb`.
+- **Ripensare la costruzione del condominio** (indicazione dell'utente del 2026-12-17: il vecchio progetto aveva solo brevi aggiustamenti). Proposta da decidere: il modello dati del MASTER (`05_MAST\README_MAST.MD`, 12 tabelle) è la base unica; i micro Rust (F10) nascono da lì e non dai vecchi `.mdb`. Da decidere quali micro restano: oggi `MAST` contiene tutto; `ANAG`, `MILL`, `BILA`, `GIUR`, `PREV`, `CONS` sono solo fonti, mentre `DF01` è solo nel catalogo.
 
 ## TODO (in ordine)
-1. Scrivere lo scopo (2 righe) nel `README_<COD>.MD` del livello (dal 2026-12-15 non ci sono più `CLAUDE.md` nei livelli).
+1. **Vecchi database (fonti in sola lettura del MASTER):** gli oggetti interni **non sono stati rinominati** con la regola `P05_`, perché servono solo alla migrazione (`05_MAST\SRC\01_CREA_BACKEND.ps1` li legge con i nomi di adesso). Da decidere dopo la prova del MASTER se tenerli così come archivio o portarli in `SALVATAGGI` a mano. Contengono separatori decorativi, oggetti `_OLD` e copie: lo scanner (`K` 5) li segnala.
+2. **Da verificare:** il collegamento `TB06_MILL_RIMESSA` (nei `05_MILL_TB01`...`TB04`) ora punta a `TB06_RIMESSA` di `05_MILL_TB06.mdb`. È l'unica tabella di quel file e il nome coincide, ma il confronto dei campi non è stato possibile: nessuna copia ha più `TB06_MILL_RIMESSA`.
+3. **Collegamenti tolti (54):** erano già rotti negli originali. Puntavano a `C:\CASA\COND\...` (cartella che non esiste più: ANAG, MILL, IMM, TRACC, UTILITA), a tabelle sparite da BIL e GIUR, o erano separatori decorativi. Elenco completo nel log `LOG\RICOLLEGA_MDB\RIC_2026-12-17_17-37-58_LOG.txt` (righe TOLTO). Le query che li usavano erano già rotte.
+4. **`05_BILA\MDB\05_BILA_BILANCIO.mdb`** (copia di `C:\CASA\CDM\GE_COND\BIL\BIL.mdb`, portata perché 10 tabelle collegate puntavano lì): la migrazione del MASTER non lo legge. Da decidere se contiene dati che servono (per esempio `BIL_TB02_GESTIONE`, 301 righe).
+5. **Non portati da `C:\CASA\CDM\GE_COND`:** `UTILIT\UTIL.mdb` (decisione dell'utente: non sviluppata; le 2 tabelle usate, `UTIL_TB09_ATTI` e `UTIL_Tb02_ATTIVITA`, sono state importate in `05_GIUR_DATI.mdb`) e `GECOND\GECOND.mdb`, `DB_BASE.mdb` (nessun database del livello li collega). A mano: quando il MASTER è provato, gli originali di `C:\CASA\CDM\GE_COND` vanno in `SALVATAGGI` (regola "copia, non spostamento" di `97_REGOLE\ACCESS.md`).
+6. **Catalogo:** la colonna `DatabaseAccess` ha un solo file per micro. Gli altri file (`05_MAST_DATI.accdb`, `05_ANAG_GESTIONE.mdb`, `05_GIUR_GESTIONE.mdb`, `05_MILL_TB01`...`TB06.mdb`) fanno dare allo scanner l'avviso "non indicato nel catalogo". Da decidere: un elenco separato da `|` nella colonna (vanno cambiati scanner, catalogo `.mdb` e master plan) oppure l'avviso tenuto così.
+7. **`05_ANAG\README.MD`** e `05_ANAG\OBJECT\` (appunti dell'utente sul vecchio ANAGR): il nome da regola è `README_ANAG.MD`. Da rinominare a mano, o da tenere come appunti, quando si decide il punto ATTIVO 2.
+8. **`MS_T00` → `P05_MAST_TB13_PARAMETRI`:** la tabella locale del front-end ha preso il primo numero libero (13), perché `TB00` è riservato agli oggetti non legati a una tabella (`97_REGOLE\NOMI.md`). Da confermare.
+9. **Prima del primo SALVA di `RUST_05_COND` (repository pubblica):** `05_MAST\SRC\DATI\LETORRI_ACQUA_2023.csv` (consumi e importi per appartamento) è escluso da git (`.gitignore` del livello, fuori dal blocco generato). Restano in git l'indirizzo del condominio FANT66 (`01_CREA_BACKEND.ps1`, riga della denominazione) e i totali in `README_MAST.MD`: decidere se vanno bene in pubblico. Per lo stesso motivo vanno guardati gli appunti di `05_ANAG\OBJECT\`.

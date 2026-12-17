@@ -1,6 +1,6 @@
 # CODICI_COND - Condominio multigestione
 
-> GENERATO da BAT\GENERA_RACCORDI.ps1 il 2026-12-13 dal catalogo 03_CODICI\CODICI.csv. Non modificare a mano: si cambia il csv e si rigenera.
+> GENERATO da BAT\GENERA_RACCORDI.ps1 il 2026-12-17 dal catalogo 03_CODICI\CODICI.csv. Non modificare a mano: si cambia il csv e si rigenera.
 
 | Campo | Valore |
 |---|---|
@@ -23,6 +23,10 @@
 | BILA | Bilancio condominio | cond_bila | PROPOSTO |
 | MILL | Millesimi | cond_mill | PROPOSTO |
 | DF01 | Definizione: codici dei condomini gestiti | cond_df01 | PROPOSTO |
+| MAST | MASTER condominio: gestione multicondominio e multianno (Access) | cond_mast | PROPOSTO |
+| GIUR | Dati giuridici del condominio (vecchio Access, fonte del MASTER) | cond_giur | PROPOSTO |
+| PREV | Preventivo condominio (vecchio Access, fonte del MASTER) | cond_prev | PROPOSTO |
+| CONS | Consuntivo condominio (vecchio Access, fonte del MASTER) | cond_cons | PROPOSTO |
 
 ## Tabelle e oggetti di servizio
 

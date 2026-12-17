@@ -9,3 +9,5 @@ MDB/
 target/
 LOG/
 # <<< REPOSITORY FIGLIE E FILE DI SERVIZIO <<<
+# Dati del condominio per appartamento: mai nella repository pubblica (97_REGOLE\SQLITE.md)
+05_MAST/SRC/DATI/
